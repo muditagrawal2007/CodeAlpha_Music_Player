@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CodeAlpha Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="player-wrap">
+      <h1>Music Player</h1>
+
+      <section class="player" aria-label="Music player">
+        <div class="info">
+          <img id="cover" src="" alt="cover" />
+          <div class="meta">
+            <div class="title" id="title">Title</div>
+            <div class="artist" id="artist">Artist</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="buttons">
+            <button id="prev" aria-label="Previous">⏮</button>
+            <button id="play" aria-label="Play/Pause">▶️</button>
+            <button id="next" aria-label="Next">⏭</button>
+          </div>
+
+          <div class="progress-row">
+            <span id="current">0:00</span>
+            <input id="progress" type="range" min="0" max="100" value="0" step="0.1">
+            <span id="duration">0:00</span>
+          </div>
+
+          <div class="extras">
+            <label class="volume">
+              🔊
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="0.9">
+            </label>
+            <label class="autoplay">
+              Autoplay
+              <input id="autoplay" type="checkbox">
+            </label>
+          </div>
+        </div>
+
+        <aside class="playlist" id="playlist" aria-label="Playlist">
+          <!-- playlist items injected by JS -->
+        </aside>
+
+        <!-- Hidden audio element controlled from JS -->
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
